@@ -49,6 +49,12 @@ done
 test -f ~/.zshrc.local &&
   source ~/.zshrc.local
 
+# Rex puts its CLI first on PATH, but `brew shellenv` above moves
+# /opt/homebrew/bin back in front of it. Restore Rex's order.
+if [[ -n "$REX_BIN_DIR" ]]; then
+  path=("$REX_BIN_DIR" ${path:#$REX_BIN_DIR})
+fi
+
 eval "$(oh-my-posh init zsh --config "$HOME/.config/oh-my-posh/config.yaml")"
 
 unsetopt BEEP

@@ -31,8 +31,15 @@ if [ -d /opt/homebrew/bin ]; then
 fi
 
 if (($+commands[tmux])) && [[ -t 0 ]]; then
-  export ZSH_TMUX_AUTOSTART=true
-  export ZSH_TMUX_DEFAULT_SESSION_NAME=main
+  # Rex is already a multiplexer (it sets REX_BLOCK in every terminal), so don't
+  # nest tmux inside it. Set false explicitly: an exported `true` can leak into
+  # Rex's server environment if the rex CLI starts it from a tmux shell.
+  if [[ -n "$REX_BLOCK" ]]; then
+    export ZSH_TMUX_AUTOSTART=false
+  else
+    export ZSH_TMUX_AUTOSTART=true
+    export ZSH_TMUX_DEFAULT_SESSION_NAME=main
+  fi
   zsh_plugins+=("ohmyzsh/ohmyzsh path:plugins/tmux")
 fi
 

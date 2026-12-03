@@ -44,6 +44,7 @@ fi
 "brew-cask:proton-pass" = { os = "macos" }
 "brew-cask:protonvpn" = { os = "macos" }
 "brew-cask:raycast" = { os = "macos" }
+"brew-cask:rex-app" = { os = "macos" }
 "brew-cask:zed" = { os = "macos" }
 "brew:bash" = { os = "macos" }
 "brew:gnupg" = { os = "macos" }

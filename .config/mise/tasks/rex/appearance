@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# [MISE] description="Apply Rex.app appearance (theme, font) to match Ghostty"
+# [MISE] tools={jq = "1.8.2"}
+# [USAGE] flag "--dry-run" help="Print actions without changing anything"
+set -euo pipefail
+
+# Rex can't read appearance settings from init.lua yet (rex.set only knows
+# resume rules), so this drives Rex.app's documented setting actions instead.
+# Ghostty stays the source of truth: the theme file is shared, and the font and
+# size are read from Ghostty's resolved config (including config.local).
+#
+# Needs Rex.app running with Remote Control on (Settings > General).
+# Not covered, because Rex has no action for them: window transparency and
+# background blur (Settings > Interface > Advanced Customization).
+# Safe to re-run.
+
+dry_run="${usage_dry_run:-false}"
+config_home="${XDG_CONFIG_HOME:-${HOME}/.config}"
+theme="${config_home}/ghostty/themes/astrodark"
+
+die() {
+  printf '\033[31merror:\033[0m %s\n' "$*" >&2
+  exit 1
+}
+
+# Rex's CLI ships inside the app; it's only on PATH inside Rex terminals.
+rex="${REX_BIN_DIR:+${REX_BIN_DIR}/rex}"
+[[ -x "$rex" ]] || rex="$(command -v rex || true)"
+[[ -x "$rex" ]] || rex="/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex"
+[[ -x "$rex" ]] || die "Rex isn't installed (brew install --cask rex-app)"
+
+[[ -f "$theme" ]] || die "missing theme file: $theme"
+
+ghostty_value() {
+  command -v ghostty >/dev/null || return 0
+  ghostty +show-config 2>/dev/null | sed -n "s/^$1 = //p" | head -1
+}
+font="$(ghostty_value font-family)"
+size="$(ghostty_value font-size)"
+font="${font:-RecMonoCasual Nerd Font Mono}"
+size="${size:-16}"
+
+client="$("$rex" client ls --json |
+  jq -r 'first(.clients[] | select(.info.kind == "app") | .client_id) // empty')"
+[[ -n "$client" ]] || die "Rex.app isn't running"
+
+act() {
+  printf '\033[33m$ rex do %s\033[0m\n' "$*"
+  [[ "$dry_run" == "true" ]] || "$rex" -C "$client" "do" "$@" >/dev/null
+}
+
+act client.theme.import --args "$(jq -nc --arg path "$theme" '{$path}')"
+act client.setting.terminal.typography.font value="$font"
+act client.setting.terminal.typography.size value="$size"
+# "theme" uses the selection colors from the theme file.
+act client.setting.terminal.selection.foreground value=theme
+act client.setting.terminal.selection.background value=theme
+act client.setting.interface.appearance.tint value=true
+# Palette blue (#5EB7FF), the closest choice to tmux's #50A4E9 pane border.
+act client.setting.interface.active_panes.active_border_color value=blue
