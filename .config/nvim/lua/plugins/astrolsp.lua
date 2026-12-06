@@ -8,6 +8,8 @@ return {
   "AstroNvim/astrolsp",
   ---@type AstroLSPOpts
   opts = {
+    -- Servers installed outside Mason (e.g. via mise) must be enabled explicitly
+    servers = { "zls" },
     commands = {
       K8sSelectSchema = {
         function() require("k8s_schema").select() end,
@@ -35,6 +37,19 @@ return {
             analyses = {
               shadow = false,
             },
+          },
+        },
+      },
+      zls = {
+        settings = {
+          zls = {
+            -- Build-on-save turns on automatically when the project's build.zig
+            -- defines a `check` step (see https://zigtools.org/zls/guides/build-on-save/).
+            -- Leave `enable_build_on_save` unset so that ZLS only uses build-on-save
+            -- when a `check` step exists and doesn't fall back to a slow full `install` build.
+            -- `-fincremental` uses Zig's incremental compilation, which reports
+            -- semantic/type errors almost instantly after each save.
+            build_on_save_args = { "-fincremental" },
           },
         },
       },
