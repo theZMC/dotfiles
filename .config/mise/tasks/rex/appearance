@@ -56,5 +56,8 @@ act client.setting.terminal.typography.size value="$size"
 act client.setting.terminal.selection.foreground value=theme
 act client.setting.terminal.selection.background value=theme
 act client.setting.interface.appearance.tint value=true
+# Let full-screen programs color the pane padding (Rex's default). nvim's
+# statusline opts its row out; see .config/nvim/lua/plugins/heirline.lua.
+act client.setting.interface.pane_padding.color value=automatic
 # Palette blue (#5EB7FF), the closest choice to tmux's #50A4E9 pane border.
 act client.setting.interface.active_panes.active_border_color value=blue
