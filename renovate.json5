@@ -1,49 +1,53 @@
 {
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "dependencyDashboard": true,
-  "extends": [
-    "config:best-practices",
-    "group:allNonMajor",
-    "schedule:weekly"
-  ],
-  "pre-commit": {
-    "enabled": true,
-    "pinDigests": true
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  dependencyDashboard: {
+    enabled: true,
   },
-  "minimumReleaseAge": "7 days",
-  "minimumReleaseAgeBehaviour": "timestamp-optional",
-  "customDatasources": {
-    "chainctl-version": {
-      "defaultRegistryUrlTemplate": "https://dl.enforce.dev/chainctl/latest/metadata.json",
-      "format": "json",
-      "transformTemplates": [
-        "{\"releases\": [{\"version\": version, \"releaseTimestamp\": date}]}"
-      ]
-    }
-  },
-  "customManagers": [
-    {
-      "customType": "regex",
-      "description": "Track the chainctl version in the global mise config",
-      "managerFilePatterns": ["/^\\.config\\/mise\\/config\\.toml$/"],
-      "matchStrings": [
-        "\\[tools\\.\"http:chainctl\"\\]\\r?\\n(?:[^\\[\\r\\n][^\\r\\n]*\\r?\\n)*?version = \"(?<currentValue>[^\"\\r\\n]+)\""
-      ],
-      "depNameTemplate": "chainctl",
-      "datasourceTemplate": "custom.chainctl-version",
-      "versioningTemplate": "semver"
-    }
+  extends: [
+    'config:best-practices',
+    'group:allNonMajor',
+    'schedule:weekly',
   ],
-  "packageRules": [
+  'pre-commit': {
+    enabled: true,
+    pinDigests: true,
+  },
+  minimumReleaseAge: '7 days',
+  minimumReleaseAgeBehaviour: 'timestamp-optional',
+  customDatasources: {
+    'chainctl-version': {
+      defaultRegistryUrlTemplate: 'https://dl.enforce.dev/chainctl/latest/metadata.json',
+      format: 'json',
+      transformTemplates: [
+        '{"releases": [{"version": version, "releaseTimestamp": date}]}',
+      ],
+    },
+  },
+  customManagers: [
     {
-      "description": "Keep mise java updates installable by dropping LTS/build suffixes",
-      "matchManagers": [
-        "mise"
+      customType: 'regex',
+      description: 'Track the chainctl version in the global mise config',
+      managerFilePatterns: [
+        '/^\\.config\\/mise\\/config\\.toml$/',
       ],
-      "matchDepNames": [
-        "java"
+      matchStrings: [
+        '\\[tools\\."http:chainctl"\\]\\r?\\n(?:[^\\[\\r\\n][^\\r\\n]*\\r?\\n)*?version = "(?<currentValue>[^"\\r\\n]+)"',
       ],
-      "extractVersion": "^(?<version>\\d+\\.\\d+\\.\\d+)"
-    }
-  ]
+      depNameTemplate: 'chainctl',
+      datasourceTemplate: 'custom.chainctl-version',
+      versioningTemplate: 'semver',
+    },
+  ],
+  packageRules: [
+    {
+      description: 'Keep mise java updates installable by dropping LTS/build suffixes',
+      matchManagers: [
+        'mise',
+      ],
+      matchDepNames: [
+        'java',
+      ],
+      extractVersion: '^(?<version>\\d+\\.\\d+\\.\\d+)',
+    },
+  ],
 }
