@@ -72,6 +72,19 @@ if ! cmp -s <(printf '%s\n' "${zsh_plugins[@]}") "${zsh_plugins_root}.txt" || ! 
   antidote bundle <"${zsh_plugins_root}.txt" >|"${zsh_plugins_root}.zsh"
 fi
 
-source "${zsh_plugins_root}.zsh"
+() {
+  # Plugins probe PATH at startup. Give them the active tools without shims
+  # that can also name tools no config selects in this directory.
+  local -x MISE_ACTIVATE_SHIMS=false
+  local user_shims="${MISE_SHIMS_DIR:-${MISE_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/mise}/shims}"
+  local system_shims="${MISE_SYSTEM_SHIMS_DIR:-${MISE_SYSTEM_DATA_DIR:-/usr/local/share/mise}/shims}"
+  path=("${(@)path:#$user_shims}")
+  path=("${(@)path:#$system_shims}")
+  source "${zsh_plugins_root}.zsh"
+}
+
+if (($+functions[_mise_hook])); then
+  _mise_hook --force
+fi
 
 zstyle ':omz:lib:theme-and-appearance' gnu-ls yes
