@@ -12,6 +12,28 @@
   },
   "minimumReleaseAge": "7 days",
   "minimumReleaseAgeBehaviour": "timestamp-optional",
+  "customDatasources": {
+    "chainctl-version": {
+      "defaultRegistryUrlTemplate": "https://dl.enforce.dev/chainctl/latest/metadata.json",
+      "format": "json",
+      "transformTemplates": [
+        "{\"releases\": [{\"version\": version, \"releaseTimestamp\": date}]}"
+      ]
+    }
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Track the chainctl version in the global mise config",
+      "managerFilePatterns": ["/^\\.config\\/mise\\/config\\.toml$/"],
+      "matchStrings": [
+        "\\[tools\\.\"http:chainctl\"\\]\\r?\\n(?:[^\\[\\r\\n][^\\r\\n]*\\r?\\n)*?version = \"(?<currentValue>[^\"\\r\\n]+)\""
+      ],
+      "depNameTemplate": "chainctl",
+      "datasourceTemplate": "custom.chainctl-version",
+      "versioningTemplate": "semver"
+    }
+  ],
   "packageRules": [
     {
       "description": "Keep mise java updates installable by dropping LTS/build suffixes",

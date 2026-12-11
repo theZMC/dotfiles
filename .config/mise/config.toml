@@ -1,7 +1,7 @@
 #:schema https://mise.en.dev/schema/mise.json
 # tombi: format.rules.table-keys-order = "ascending"
 
-min_version = "2026.9.8"
+min_version = "2026.11.11"
 
 [bootstrap]
 macos.dock.autohide = true
@@ -270,3 +270,17 @@ azure-cli = { version = "2.94.0", lazy = true, dependency_prereleases = "allow",
 [tools.docker-compose]
 version = "v5.8.1"
 postinstall = 'mkdir -p "$HOME/.docker/cli-plugins" && ln -sf "$(which docker-compose)" "$HOME/.docker/cli-plugins/docker-compose"'
+
+[tools."http:chainctl"]
+bin = "chainctl"
+checksum_url = "https://dl.enforce.dev/chainctl/{{ version }}/chainctl_checksums.txt"
+lazy = true
+lazy_bins = ["chainctl"]
+os = ["darwin", "linux"]
+version = "0.2.425"
+
+[tools."http:chainctl".platforms]
+linux-arm64 = { url = "https://dl.enforce.dev/chainctl/{{ version }}/chainctl_linux_arm64" }
+linux-x64 = { url = "https://dl.enforce.dev/chainctl/{{ version }}/chainctl_linux_x86_64" }
+macos-arm64 = { url = "https://dl.enforce.dev/chainctl/{{ version }}/chainctl_darwin_arm64" }
+macos-x64 = { url = "https://dl.enforce.dev/chainctl/{{ version }}/chainctl_darwin_x86_64" }
