@@ -1,0 +1,9 @@
+#!/bin/sh
+
+# Git's committer identity ends with a timestamp and time zone.
+committer=$(git var GIT_COMMITTER_IDENT) || exit 1
+committer="${committer%> *}>"
+
+exec git interpret-trailers --in-place --no-divider \
+  --where=end --if-exists=addIfDifferent --if-missing=add \
+  --trailer "Signed-off-by=$committer" -- "$1"

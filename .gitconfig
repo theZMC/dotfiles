@@ -15,6 +15,11 @@
 [commit]
 	gpgsign = true
 
+# Git 2.54+ runs this alongside repository hooks.
+[hook "auto-signoff"]
+	event = prepare-commit-msg
+	command = ~/.config/git/hooks/add-signoff
+
 [pull]
 	autostash = true
 
