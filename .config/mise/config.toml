@@ -117,7 +117,7 @@ glab = { version = "1.140.0", lazy = true }
 "github:awslabs/eks-node-viewer" = { version = "0.7.4", bin = "eks-node-viewer", lazy = true, lazy_bins = [
   "eks-node-viewer",
 ] }
-"github:charmbracelet/crush" = { version = "v0.105.0", lazy = true, lazy_bins = [
+"github:charmbracelet/crush" = { version = "v1.0.0", lazy = true, lazy_bins = [
   "crush",
 ] }
 "github:charmbracelet/glow" = { version = "3.1.0", lazy = true, lazy_bins = [
