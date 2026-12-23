@@ -191,9 +191,11 @@ rex.bind(leader .. "shift+0", "session.next") -- )
 rex.bind(leader .. "shift+s", "session.new") -- :new-session
 rex.bind(leader .. "shift+x", "session.close") -- :kill-session
 
--- bind W <fzf window switcher across sessions>; w is tmux's choose-tree.
-rex.bind(leader .. "shift+w", "pane.go_to")
-rex.bind(leader .. "w", "pane.go_to")
+-- w is tmux's choose-tree: the session picker is the closest match.
+-- (pane.go_to, "Go to Anything…", reports itself unavailable here.)
+rex.bind(leader .. "w", "session.switch")
+-- bind W <fzf window switcher>: the command palette, which also searches actions.
+rex.bind(leader .. "shift+w", "client.palette.toggle")
 
 -- Copy mode (mode-keys vi + tmux-yank). Rex's copy mode is vi-style already:
 -- v / V / ctrl+v select, y or enter yanks to the clipboard, / and ? search.
