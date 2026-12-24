@@ -103,15 +103,15 @@ bat = "0.27.0"
 bottom = { version = "0.15.0", lazy = true }
 bun = { version = "1.4.5", lazy = true }
 crane = { version = "0.22.1", lazy = true }
-deno = { version = "2.9.8", lazy = true }
+deno = { version = "2.9.9", lazy = true }
 dive = { version = "0.13.1", lazy = true }
-docker-cli = "29.10.1"
+docker-cli = "29.10.2"
 fd = { version = "10.5.2", lazy = true }
-flux2 = { version = "2.10.1", lazy = true }
-fzf = "0.75.0"
-gh = "2.106.1"
-glab = { version = "1.135.0", lazy = true }
-"github:atanunq/viu" = { version = "1.6.1", bin = "viu", lazy = true, lazy_bins = [
+flux2 = { version = "2.10.2", lazy = true }
+fzf = "0.76.0"
+gh = "2.108.0"
+glab = { version = "1.140.0", lazy = true }
+"github:atanunq/viu" = { version = "1.7.0", bin = "viu", lazy = true, lazy_bins = [
   "viu",
 ] }
 "github:awslabs/eks-node-viewer" = { version = "0.7.4", bin = "eks-node-viewer", lazy = true, lazy_bins = [
@@ -135,7 +135,7 @@ glab = { version = "1.135.0", lazy = true }
 "github:k3d-io/k3d" = { version = "v5.9.0", lazy = true, lazy_bins = ["k3d"] }
 "github:michel-kraemer/zsh-patina" = "1.12.0"
 "github:tmuxpack/tpack" = "v2.0.7"
-"github:tombi-toml/tombi" = { version = "v1.11.4", lazy = true, lazy_bins = [
+"github:tombi-toml/tombi" = { version = "v1.12.0", lazy = true, lazy_bins = [
   "tombi",
 ] }
 "github:uutils/coreutils" = { version = "0.13.0", lazy = true, lazy_bins = [
@@ -143,8 +143,8 @@ glab = { version = "1.135.0", lazy = true }
 ] }
 "github:uutils/findutils" = "0.11.0"
 "github:uutils/sed" = "0.3.0"
-go = { version = "1.27.4", lazy = true }
-golangci-lint = { version = "2.15.0", lazy = true }
+go = { version = "1.27.5", lazy = true }
+golangci-lint = { version = "2.16.0", lazy = true }
 "conda:skopeo" = { version = "1.24.1", lazy = true, lazy_bins = ["skopeo"] }
 golangci-lint-langserver = { version = "0.0.12", lazy = true }
 helm = { version = "4.3.3", lazy = true }
@@ -153,12 +153,12 @@ istioctl = { version = "1.32.1", lazy = true }
 java = { version = "26.0.1", lazy = true }
 jq = { version = "1.8.2", lazy = true }
 k9s = { version = "0.60.0", lazy = true }
-kubectl = { version = "1.37.3", lazy = true }
-lazygit = { version = "0.67.0", lazy = true }
-lua-language-server = { version = "3.19.2", lazy = true }
+kubectl = { version = "1.38.0", lazy = true }
+lazygit = { version = "0.68.0", lazy = true }
+lua-language-server = { version = "3.19.4", lazy = true }
 mkcert = { version = "1.4.4", lazy = true }
-neovim = "0.12.7"
-node = { version = "26.15.0", lazy = true }
+neovim = "0.13.0"
+node = { version = "26.15.1", lazy = true }
 npm = { version = "12.2.3", lazy = true }
 "npm:@astrojs/language-server" = { version = "2.17.4", lazy = true, lazy_bins = [
   "astro-ls",
@@ -166,7 +166,7 @@ npm = { version = "12.2.3", lazy = true }
 "npm:@playwright/cli" = { version = "latest", lazy = true, lazy_bins = [
   "playwright-cli",
 ] }
-"npm:@playwright/mcp" = { version = "0.0.87", lazy = true, lazy_bins = [
+"npm:@playwright/mcp" = { version = "0.0.88", lazy = true, lazy_bins = [
   "playwright-mcp",
 ] }
 "npm:@rynfar/meridian" = { version = "1.98.0", lazy = true, lazy_bins = [
@@ -177,78 +177,78 @@ npm = { version = "12.2.3", lazy = true }
 "npm:@sveltejs/mcp" = { version = "0.1.31", lazy = true, lazy_bins = [
   "svelte-mcp",
 ] }
-"npm:@upstash/context7-mcp" = { version = "4.9.9", lazy = true, lazy_bins = [
+"npm:@upstash/context7-mcp" = { version = "4.9.15", lazy = true, lazy_bins = [
   "context7-mcp",
 ] }
 "npm:@vtsls/language-server" = { version = "0.3.0", lazy = true, lazy_bins = [
   "vtsls",
 ] }
-"npm:agent-browser" = { version = "0.45.0", lazy = true, lazy_bins = [
+"npm:agent-browser" = { version = "0.45.1", lazy = true, lazy_bins = [
   "agent-browser",
 ] }
 "npm:bash-language-server" = { version = "5.8.1", lazy = true, lazy_bins = [
   "bash-language-server",
 ] }
 "npm:cf" = { version = "1.4.0", lazy = true, lazy_bins = ["cf", "cloudflare"] }
-"npm:ctx7" = { version = "0.13.3", lazy = true, lazy_bins = ["ctx7"] }
-"npm:prettier" = { version = "3.10.2", lazy = true, lazy_bins = ["prettier"] }
-"npm:skills" = { version = "1.10.1", lazy = true, lazy_bins = [
+"npm:ctx7" = { version = "0.13.6", lazy = true, lazy_bins = ["ctx7"] }
+"npm:prettier" = { version = "3.10.3", lazy = true, lazy_bins = ["prettier"] }
+"npm:skills" = { version = "1.12.1", lazy = true, lazy_bins = [
   "skills",
   "add-skill",
 ] }
-"npm:svelte-language-server" = { version = "0.19.0", lazy = true, lazy_bins = [
+"npm:svelte-language-server" = { version = "0.19.2", lazy = true, lazy_bins = [
   "svelteserver",
 ] }
 oh-my-posh = "31.9.1"
 packer = { version = "1.16.3", lazy = true }
-pnpm = { version = "12.29.0", lazy = true }
+pnpm = { version = "12.30.1", lazy = true }
 pre-commit = { version = "4.7.0", lazy = true }
-pulumi = { version = "3.279.0", lazy = true }
-python = { version = "3.15.2", lazy = true }
+pulumi = { version = "3.281.0", lazy = true }
+python = { version = "3.15.3", lazy = true }
 ripgrep = { version = "15.2.0", lazy = true }
-ruff = { version = "0.17.6", lazy = true }
+ruff = { version = "0.17.7", lazy = true }
 rust = { version = "1.100.1", lazy = true }
 rust-analyzer = { version = "2026-07-20", lazy = true }
 shellcheck = { version = "0.12.0", lazy = true }
 shfmt = { version = "3.15.0", lazy = true }
 sops = { version = "3.13.3", lazy = true }
-stylua = { version = "2.6.0", lazy = true }
+stylua = { version = "2.7.0", lazy = true }
 taplo = { version = "0.10.0", lazy = true }
 terraform = { version = "1.17.3", lazy = true }
 terraform-ls = { version = "0.39.1", lazy = true }
 tmux = "3.8"
-tree-sitter = { version = "0.27.2", lazy = true }
+tree-sitter = { version = "0.27.3", lazy = true }
 trufflehog = { version = "v3.100.1", lazy = true }
 usage = { version = "7.6.0", lazy = true }
-uv = { version = "0.13.13", lazy = true }
+uv = { version = "0.13.17", lazy = true }
 viddy = { version = "1.3.1", lazy = true }
 yamlfmt = { version = "0.21.0", lazy = true }
 yazi = { version = "26.9.1", lazy = true }
-yq = { version = "4.54.3", lazy = true }
+yq = { version = "4.55.1", lazy = true }
 zig = { version = "0.17.1", lazy = true }
-zls = { version = "0.17.0", lazy = true }
+zls = { version = "0.17.1", lazy = true }
 zoxide = "0.11.0"
-aws-cli = { version = "2.43.4", symlink_bins = "true", lazy = true }
+aws-cli = { version = "2.44.2", symlink_bins = "true", lazy = true }
 "github:docker/buildx" = { version = "v0.39.1", os = [
   "darwin",
 ], bin = "docker-buildx", postinstall = 'mkdir -p "$HOME/.docker/cli-plugins" && ln -sf "$(which docker-buildx)" "$HOME/.docker/cli-plugins/docker-buildx"' }
 hyperfine = { version = "latest", lazy = true }
-"npm:@opencode/cli" = { version = "2.5.1", allow_builds = [
+"npm:@opencode/cli" = { version = "2.6.6", allow_builds = [
   "@opencode/cli",
 ], minimum_release_age = "1d", lazy = true, lazy_bins = [
   "opencode",
 ] }
-"github:zarf-dev/zarf" = { version = "v1.1.0", bin = "zarf", lazy = true, lazy_bins = [
+"github:zarf-dev/zarf" = { version = "v1.1.1", bin = "zarf", lazy = true, lazy_bins = [
   "zarf",
 ] }
 "github:defenseunicorns/uds-cli" = { version = "v0.43.0", bin = "uds", lazy = true, lazy_bins = [
   "uds",
 ] }
-claude-code = { version = "2.1.339", lazy = true }
+claude-code = { version = "2.1.351", lazy = true }
 "github:macropower/kat" = { version = "0.28.1", lazy = true, lazy_bins = [
   "kat",
 ] }
-"github:tomasz-tomczyk/crit" = { version = "v0.24.0", lazy = true, lazy_bins = [
+"github:tomasz-tomczyk/crit" = { version = "v0.25.1", lazy = true, lazy_bins = [
   "crit",
 ] }
 atmos = { version = "1.235.1", lazy = true }
