@@ -199,7 +199,7 @@ npm = { version = "12.2.3", lazy = true }
 "npm:svelte-language-server" = { version = "0.19.2", lazy = true, lazy_bins = [
   "svelteserver",
 ] }
-oh-my-posh = "31.9.1"
+oh-my-posh = "33.4.2"
 packer = { version = "1.16.3", lazy = true }
 pnpm = { version = "12.30.1", lazy = true }
 pre-commit = { version = "4.7.0", lazy = true }
