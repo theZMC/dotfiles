@@ -52,7 +52,7 @@ return {
             local markdown_diff = "```diff\n" .. clean_diff .. "\n```"
 
             vim.fn.setreg("+", markdown_diff)
-            vim.notifyn("Git diff copied to clipboard", vim.log.levels.INFO)
+            vim.notify("Git diff copied to clipboard", vim.log.levels.INFO)
           end,
           desc = "Copy git diff to clipboard (markdown)",
         },
